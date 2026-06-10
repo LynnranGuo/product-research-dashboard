@@ -1,172 +1,339 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UK亚马逊竞调对比看板</title>
+<title>UK Wall Mount Mailboxes — Competitor Benchmark</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;background:#f0f2f5;color:#333}
-.container{max-width:1400px;margin:0 auto}
-.top-bar{height:6px;background:linear-gradient(90deg,#1A6B8A,#C0392B)}
-.header{background:linear-gradient(135deg,#1A6B8A,#2980b9);padding:28px 52px;color:#fff}
-.header h1{font-size:24px;font-weight:600;letter-spacing:1px}
-.header .sub{font-size:12px;opacity:.75;margin-top:4px}
-.section{margin:16px 52px}
-.stitle{font-size:15px;font-weight:600;padding:8px 0 8px 14px;border-left:3px solid #1A6B8A;margin-bottom:10px;letter-spacing:1px}
-.stitle.red{border-left-color:#C0392B;color:#C0392B}
-.grid{display:grid;grid-template-columns:150px repeat(3,1fr);margin-bottom:5px;border-radius:5px;overflow:hidden}
-.lb{padding:6px 10px;font-size:11px;color:#777;background:#fafafa;border-bottom:1px solid #eee;display:flex;align-items:center;font-weight:500}
-.dc{padding:6px 5px;font-size:12px;border-bottom:1px solid #eee;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.4;word-break:break-word}
-.dc.s{background:#f0f7fa}
-.dc img{max-width:100%;border-radius:3px;cursor:pointer;transition:transform .12s}
-.dc img:hover{transform:scale(1.02)}
-.al{color:#1A6B8A;text-decoration:none;font-family:'Courier New',monospace;font-size:11px;font-weight:600}
-.al:hover{color:#C0392B;text-decoration:underline}
-.it{font-size:11px;line-height:1.5;text-align:left;white-space:pre-wrap;width:100%}
-.ov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:9999;cursor:zoom-out;justify-content:center;align-items:center}
-.ov.s{display:flex}
-.ov img{max-width:92vw;max-height:92vh;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
-.pr{font-size:17px;font-weight:700;color:#C0392B}
-.pg{font-size:12px;color:#999;text-decoration:line-through}
-.ft{text-align:center;padding:20px 52px;font-size:11px;color:#BBB;letter-spacing:2px}
-.nm{font-weight:600;font-size:13px}
-.hdr{background:#e8f0f4;font-weight:600}
-.badge{display:inline-block;padding:2px 6px;border-radius:3px;font-size:10px;font-weight:600}
-.badge.fba{background:#e8f5e9;color:#2e7d32}
-.badge.amz{background:#fff3e0;color:#e65100}
-.badge.new{background:#e3f2fd;color:#1565c0}
-@media(max-width:800px){.section{margin:12px 14px}.header{padding:18px 14px}.grid{grid-template-columns:90px repeat(3,1fr)}}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;color:#222;padding:20px}
+.bar{height:6px;background:linear-gradient(90deg,#1A6B8A 0%,#2980b9 50%,#C0392B 100%);border-radius:3px;margin-bottom:24px}
+/* === TABLE === */
+.t{border-collapse:collapse;width:100%;table-layout:fixed}
+.t td,.t th{padding:10px 8px;text-align:center;font-size:13px;vertical-align:middle;border:1px solid #e0e0e0;background:#fff}
+.lbl{font-weight:600;font-size:12px;color:#555;text-align:right;white-space:nowrap;width:130px;background:#f5f7fa!important;border-right:3px solid #1A6B8A!important}
+.t tr:hover td,.t tr:hover th{background:#f0f7ff}
+.hdr td{background:linear-gradient(135deg,#1A6B8A 0%,#1a5f7a 100%)!important;color:#fff;font-weight:700;font-size:14px;border:none!important}
+.hdr .lbl{background:#154d61!important;border-right:3px solid #C0392B!important;color:#fff}
+.t .self td{background:#f0fff4!important;border:2px solid #27ae60!important}
+.t .self .lbl{background:#d4edda!important;border-right:3px solid #27ae60!important;color:#27ae60}
+/* === IMAGE === */
+.img-wrap{display:block;margin:0 auto 6px;width:120px;height:120px;object-fit:contain;cursor:pointer;border-radius:8px;border:1px solid #e0e0e0;transition:transform .2s,box-shadow .2s}
+.img-wrap:hover{transform:scale(1.08);box-shadow:0 8px 25px rgba(0,0,0,.18)}
+.lbl-img{font-size:11px;color:#888;margin-top:2px}
+/* === BADGE === */
+.b{font-size:11px;padding:2px 6px;border-radius:10px;font-weight:600;display:inline-block;margin:2px 1px}
+.b-rd{background:#e74c3c;color:#fff}
+.b-bl{background:#1A6B8A;color:#fff}
+.b-gn{background:#27ae60;color:#fff}
+.b-og{background:#f39c12;color:#fff}
+.b-pp{background:#9b59b6;color:#fff}
+/* === BARS === */
+.bar-cell{padding:4px 8px!important}
+.bar-bg{display:flex;align-items:center;gap:6px}
+.bar-fill{height:10px;border-radius:5px;min-width:6px}
+.brand-bar{background:linear-gradient(90deg,#27ae60,#2ecc71);height:14px;border-radius:7px}
+.val-lbl{font-size:12px;font-weight:700;color:#333;min-width:40px;text-align:left}
+/* === GRID ROWS === */
+.row-label{font-weight:600;color:#1A6B8A;white-space:nowrap}
+/* === LIGHTBOX === */
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;justify-content:center;align-items:center;padding:20px}
+#lb img{max-width:90vw;max-height:85vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#lb span{position:absolute;top:15px;right:25px;color:#fff;font-size:32px;cursor:pointer;line-height:1}
+/* === SECTION HDR === */
+.sec-hdr td{background:#1A6B8A!important;color:#fff!important;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;border:none!important;padding:8px}
+/* === ASIN LINK === */
+.asin-link{color:#1A6B8A;text-decoration:none;font-size:12px;font-weight:600}
+.asin-link:hover{text-decoration:underline}
+/* === AI INSIGHT === */
+.ai-section{margin-top:24px;background:#fff;border-radius:12px;border:1px solid #e0e0e0;overflow:hidden}
+.ai-header{background:linear-gradient(135deg,#1A6B8A,#2471a3);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:10px}
+.ai-header h2{font-size:16px;font-weight:700}
+.ai-header span{font-size:12px;opacity:.8}
+.ai-body{padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.ai-card{background:#f8f9fa;border-radius:8px;padding:14px 16px;border-left:4px solid #1A6B8A}
+.ai-card h3{font-size:13px;color:#1A6B8A;margin-bottom:8px;font-weight:700}
+.ai-card p{font-size:12px;color:#444;line-height:1.6}
+.ai-card .highlight{color:#C0392B;font-weight:700}
+.ai-card .good{color:#27ae60;font-weight:700}
+.ai-card .warn{color:#f39c12;font-weight:700}
+.ai-card .tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin-right:4px}
+.tag-rd{background:#fde8e8;color:#C0392B}
+.tag-gn{background:#eafaf1;color:#27ae60}
+.tag-og{background:#fef5e7;color:#f39c12}
+.tag-bl{background:#eaf4fb;color:#1A6B8A}
+.tag-pp{background:#f5eaf8;color:#8e44ad}
 </style>
 </head>
 <body>
-<div class="ov" id="ov" onclick="this.classList.remove('s')"><img id="ovi"></div>
-<div class="top-bar"></div>
-<div class="container">
-<div class="header">
-  <h1>UK亚马逊墙挂邮筒竞调对比</h1>
-  <div class="sub">SONGMICS（B07VHGPDNJ）vs 2款竞品</div>
+<div class="bar"></div>
+
+<table class="t" id="t">
+<!-- ═══ SECTION: BASIC INFO ═══ -->
+<tr class="sec-hdr"><td colspan="4">📦 产品信息 / Basic Info</td><td></td><td></td></tr>
+<tr class="hdr">
+<td class="lbl">指标 / Metric</td>
+<td>🎯 SONGMICS<br><small style="opacity:.7;font-weight:400">自家产品</small></td>
+<td>Burg-Wächter<br><small style="opacity:.7;font-weight:400">竞品 #1</small></td>
+<td>lisetar<br><small style="opacity:.7;font-weight:400">竞品 #2</small></td>
+</tr>
+<tr>
+<td class="lbl">主图</td>
+<td><a href="https://www.amazon.co.uk/dp/B07VHGPDNJ" target="_blank"><img src="https://images.weserv.nl/?url=https://m.media-amazon.com/images/I/61FEZ70bk9L._AC_US200_.jpg" class="img-wrap" loading="lazy"></a></td>
+<td><a href="https://www.amazon.co.uk/dp/B00SEELE5Y" target="_blank"><img src="https://images.weserv.nl/?url=https://images-eu.ssl-images-amazon.com/images/I/61XoVIvBZqL._AC_UL600_SR600,400_.jpg" class="img-wrap" loading="lazy"></a></td>
+<td><a href="https://www.amazon.co.uk/dp/B0F1F1VVCP" target="_blank"><img src="https://images.weserv.nl/?url=https://images-eu.ssl-images-amazon.com/images/I/61WAJPWcRkL._AC_UL600_SR600,400_.jpg" class="img-wrap" loading="lazy"></a></td>
+</tr>
+<tr>
+<td class="lbl">ASIN</td>
+<td><a href="https://www.amazon.co.uk/dp/B07VHGPDNJ" class="asin-link" target="_blank">B07VHGPDNJ</a></td>
+<td><a href="https://www.amazon.co.uk/dp/B00SEELE5Y" class="asin-link" target="_blank">B00SEELE5Y</a></td>
+<td><a href="https://www.amazon.co.uk/dp/B0F1F1VVCP" class="asin-link" target="_blank">B0F1F1VVCP</a></td>
+</tr>
+<tr>
+<td class="lbl">品牌</td>
+<td>SONGMICS</td>
+<td>Burg-Wächter</td>
+<td>lisetar</td>
+</tr>
+<tr>
+<td class="lbl">产品标题</td>
+<td style="text-align:left;font-size:12px;line-height:1.4">SONGMICS GMB20AG Wall-Mounted Post Box with Lock, Rotating Lid, Viewing Window, Name Holder, Newspaper Compartment, 10×30.8×33.8cm, Charcoal Grey</td>
+<td style="text-align:left;font-size:12px;line-height:1.4">Burg-Wachter CLASSIC POST BOX CHAR GRN MB01CG, Chartwell Green, 36×37×13cm</td>
+<td style="text-align:left;font-size:12px;line-height:1.4">Post Box Wall Mounted, Steel Mail Box with Combination Lock, Weather-Resistant, 3 Viewing Windows, Rain Cover, Lockable, Black 40×25×10cm</td>
+</tr>
+<tr>
+<td class="lbl">当前价格</td>
+<td><span style="font-size:18px;font-weight:800;color:#27ae60">£17.36</span></td>
+<td><span style="font-size:18px;font-weight:800;color:#C0392B">£28.26</span></td>
+<td><span style="font-size:18px;font-weight:800;color:#C0392B">£29.99</span></td>
+</tr>
+<tr>
+<td class="lbl">评分</td>
+<td><span style="font-size:16px">⭐ 4.5</span></td>
+<td><span style="font-size:16px">⭐ 4.5</span></td>
+<td><span style="font-size:16px">⭐ 4.3</span></td>
+</tr>
+<tr>
+<td class="lbl">评论数</td>
+<td>5,093</td>
+<td>6,843</td>
+<td>204</td>
+</tr>
+<tr>
+<td class="lbl">上架时间</td>
+<td>2019-11-20</td>
+<td>2020-01-21</td>
+<td>2025-03-17</td>
+</tr>
+<tr>
+<td class="lbl">已上架天数</td>
+<td>2,394 天</td>
+<td>2,332 天</td>
+<td>450 天 🆕</td>
+</tr>
+<tr>
+<td class="lbl">变体数量</td>
+<td>4</td>
+<td>10</td>
+<td>4</td>
+</tr>
+<tr>
+<td class="lbl">FBA运费</td>
+<td>£3.43</td>
+<td>£5.18</td>
+<td>£3.59</td>
+</tr>
+<tr>
+<td class="lbl">产品重量</td>
+<td>2.15 kg</td>
+<td>3.18 kg</td>
+<td>1.82 kg</td>
+</tr>
+<tr>
+<td class="lbl">包装尺寸</td>
+<td>41.7×34×14.4 cm</td>
+<td>37×36×13 cm</td>
+<td>43.2×27.5×12.5 cm</td>
+</tr>
+
+<!-- ═══ SECTION: RANKING & SALES ═══ -->
+<tr class="sec-hdr"><td colspan="4">📊 排名 & 销量 / Ranking & Sales</td><td></td><td></td></tr>
+<tr>
+<td class="lbl">大类BSR</td>
+<td>DIY & Tools #7,122</td>
+<td>DIY & Tools #783</td>
+<td>DIY & Tools #4,197</td>
+</tr>
+<tr>
+<td class="lbl">细分类目BSR</td>
+<td><span class="b b-og">Wall-Mount Mailboxes #8</span></td>
+<td><span class="b b-gn">#1 Best Seller 🏆</span></td>
+<td>Wall-Mount Mailboxes #5</td>
+</tr>
+<tr>
+<td class="lbl">月销量</td>
+<td class="bar-cell">
+<div class="bar-bg">
+<div class="bar-fill brand-bar" style="width:50px"></div>
+<span class="val-lbl">405</span>
+</div>
+</td>
+<td class="bar-cell">
+<div class="bar-bg">
+<div class="bar-fill" style="width:180px;background:linear-gradient(90deg,#C0392B,#e74c3c)"></div>
+<span class="val-lbl">1,409</span>
+</div>
+</td>
+<td class="bar-cell">
+<div class="bar-bg">
+<div class="bar-fill" style="width:80px;background:linear-gradient(90deg,#8e44ad,#9b59b6)"></div>
+<span class="val-lbl">545</span>
+</div>
+</td>
+</tr>
+<tr>
+<td class="lbl">月销额</td>
+<td>£7,030.80</td>
+<td>£39,818.34</td>
+<td>£16,344.55</td>
+</tr>
+<tr>
+<td class="lbl">月销量增长率</td>
+<td><span class="b b-rd">-17.2% ↓</span></td>
+<td><span class="b b-gn">+8.0% ↑</span></td>
+<td><span class="b b-rd">-5.3% ↓</span></td>
+</tr>
+
+<!-- ═══ SECTION: REVIEW INTELLIGENCE ═══ -->
+<tr class="sec-hdr"><td colspan="4">💬 评价分析 / Review Intelligence</td><td></td><td></td></tr>
+<tr>
+<td class="lbl">月新增评论</td>
+<td>+27</td>
+<td>+17</td>
+<td>+6</td>
+</tr>
+<tr>
+<td class="lbl">留评率</td>
+<td>6.67%</td>
+<td>1.21%</td>
+<td>1.10%</td>
+</tr>
+<tr>
+<td class="lbl">A+页面</td>
+<td><span class="b b-gn">✅ 有</span></td>
+<td><span class="b b-gn">✅ 有</span></td>
+<td><span class="b b-gn">✅ 有</span></td>
+</tr>
+<tr>
+<td class="lbl">视频展示</td>
+<td><span class="b b-gn">✅ 有</span></td>
+<td><span class="b b-gn">✅ 有</span></td>
+<td><span class="b b-rd">❌ 无</span></td>
+</tr>
+
+<!-- ═══ SECTION: PROFIT & COMPETITION ═══ -->
+<tr class="sec-hdr"><td colspan="4">💰 利润 & 竞争 / Profit & Competition</td><td></td><td></td></tr>
+<tr>
+<td class="lbl">毛利率</td>
+<td><span style="color:#27ae60;font-weight:700">80.24%</span></td>
+<td><span style="color:#27ae60;font-weight:700">64.83%</span></td>
+<td><span style="color:#27ae60;font-weight:700">88.03%</span></td>
+</tr>
+<tr>
+<td class="lbl">毛利金额</td>
+<td>£13.93</td>
+<td>£18.32</td>
+<td>£26.40</td>
+</tr>
+<tr>
+<td class="lbl">发货方式</td>
+<td>FBA</td>
+<td>Amazon自营</td>
+<td>FBA</td>
+</tr>
+<tr>
+<td class="lbl">卖家来源</td>
+<td>🇩🇪 德国</td>
+<td>🇬🇧 英国</td>
+<td>🇬🇧 英国</td>
+</tr>
+<tr>
+<td class="lbl">卖家数量</td>
+<td>1</td>
+<td>8</td>
+<td>1</td>
+</tr>
+<tr>
+<td class="lbl">Amazon标识</td>
+<td><span class="b b-bl">Amazon's Choice</span><br><span class="b b-gn">#1 Best Seller</span></td>
+<td><span class="b b-bl">Amazon's Choice</span><br><span class="b b-gn">#1 Best Seller</span></td>
+<td><span class="b b-bl">Amazon's Choice</span></td>
+</tr>
+<tr>
+<td class="lbl">评论分数分布</td>
+<td style="text-align:left;font-size:11px;color:#555">组装便捷:4.6 | 性价比:4.6<br>锁易用:4.5 | 防水:4.5<br>坚固:4.4</td>
+<td style="text-align:left;font-size:11px;color:#555">防水:4.5 | 安装:4.5<br>易用:4.5 | 性价比:4.4<br>坚固:4.4 | 锁易用:4.2</td>
+<td style="text-align:left;font-size:11px;color:#555">组合锁安全 | 钢材坚固<br>3视窗设计 | 防水檐<br>安装简单</td>
+</tr>
+</table>
+
+<!-- ═══ AI INSIGHTS ═══ -->
+<div class="ai-section">
+<div class="ai-header">
+<h2>🤖 AI竞调分析 / AI Competitor Insights</h2>
+<span>基于真实数据分析 · 仅供参考</span>
+</div>
+<div class="ai-body">
+
+<div class="ai-card">
+<h3>📌 整体市场定位</h3>
+<p>SONGMICS以<span class="highlight">£17.36</span>超低价切入市场，比竞品低38-42%，但<span class="good">大类BSR排名#7,122</span>远落后于Burg-Wächter(#783)，细分类目排名第8。低价策略未能转化为排名优势。</p>
 </div>
 
-<div class="section">
-<div class="grid" style="margin-bottom:8px">
-  <div class="lb hdr">品牌</div>
-  <div class="dc s hdr" style="font-size:13px">本品</div>
-  <div class="dc hdr" style="font-size:13px">竞品1</div>
-  <div class="dc hdr" style="font-size:13px">竞品2</div>
+<div class="ai-card">
+<h3>⚔️ 竞争力对比</h3>
+<p>Burg-Wächter稳坐<span class="good">类目#1 Best Seller</span>，评论数6,843（SONGMICS的1.3倍），但上架时间仅早6个月——说明<span class="highlight">早入场+品牌积累</span>是其护城河。</p>
 </div>
 
-<div class="stitle">基础信息</div>
-<div class="grid">
-  <div class="lb">产品图</div>
-  <div class="dc s">
-    <img src="https://m.media-amazon.com/images/I/71QFrGTEDJL._AC_SL1500_.jpg" onclick="zoom(this.src)" onerror="this.src='data:image/svg+xml;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='">
-  </div>
-  <div class="dc">
-    <img src="https://m.media-amazon.com/images/I/71YTVb8-SWL._AC_SL1500_.jpg" onclick="zoom(this.src)" onerror="this.src='data:image/svg+xml;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='">
-  </div>
-  <div class="dc">
-    <img src="https://m.media-amazon.com/images/I/71H4F8TbE6L._AC_SL1500_.jpg" onclick="zoom(this.src)" onerror="this.src='data:image/svg+xml;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='">
-  </div>
+<div class="ai-card">
+<h3>🆕 新品威胁评估</h3>
+<p>lisetar（2025-03上架）以<span class="highlight">£29.99高价+组合锁+3视窗</span>差异化竞争，上架450天已冲到类目#5，月销量545超过SONGMICS。需警惕其持续爬升。</p>
 </div>
 
-<div class="grid">
-  <div class="lb">ASIN</div>
-  <div class="dc s"><a class="al" href="https://www.amazon.co.uk/dp/B07VHGPDNJ" target="_blank">B07VHGPDNJ</a></div>
-  <div class="dc"><a class="al" href="https://www.amazon.co.uk/dp/B00SEELE5Y" target="_blank">B00SEELE5Y</a></div>
-  <div class="dc"><a class="al" href="https://www.amazon.co.uk/dp/B0F1F1VVCP" target="_blank">B0F1F1VVCP</a></div>
+<div class="ai-card">
+<h3>💡 优化建议</h3>
+<p>
+<span class="tag tag-bl">SONGMICS</span> 当前评论数5,093，但月新增仅27条（留评率6.67%），说明产品质量口碑好但自然流量获取弱。建议：<br>
+1. 提升BSR排名（当前#7,122，需进入前1,000）<br>
+2. 考虑适当提价至£20-22，改善利润空间<br>
+3. 增加视频展示（竞品Burg-Wächter有视频）<br>
+<span class="tag tag-rd">风险</span> 月销量增长率-17.2%，呈下滑趋势
+</p>
 </div>
 
-<div class="grid">
-  <div class="lb">品牌</div>
-  <div class="dc s nm">SONGMICS</div>
-  <div class="dc nm">Burg-Wächter</div>
-  <div class="dc nm">lisetar</div>
+<div class="ai-card">
+<h3>📊 价格段位分析</h3>
+<p>
+<span class="tag tag-gn">低价段 £17-20</span> SONGMICS独占，需防守<br>
+<span class="tag tag-og">中价段 £26-29</span> Burg-Wächter多色款占据<br>
+<span class="tag tag-pp">高价段 £29+</span> lisetar以功能差异进入<br>
+<span class="tag tag-rd">空白</span> £20-26段无强势品牌，是SONGMICS提价空间
+</p>
 </div>
 
-<div class="grid">
-  <div class="lb">产品名称</div>
-  <div class="dc s it">SONGMICS Wall-Mounted Post Box with Lock, Charcoal Grey</div>
-  <div class="dc it">Burg-Wachter CLASSIC POST BOX CHAR GRN MB01CG</div>
-  <div class="dc it">lisetar Post Box Wall Mounted, Steel Mail Box, Black</div>
-</div>
-
-<div class="grid">
-  <div class="lb">价格</div>
-  <div class="dc s"><span class="pr">£17.36</span></div>
-  <div class="dc"><span class="pr">£28.26</span></div>
-  <div class="dc"><span class="pr">£29.99</span></div>
-</div>
-
-<div class="grid">
-  <div class="lb">评分</div>
-  <div class="dc s">⭐ 4.5 / 5</div>
-  <div class="dc">⭐ 4.5 / 5</div>
-  <div class="dc">⭐ 4.3 / 5</div>
-</div>
-
-<div class="grid">
-  <div class="lb">评论数</div>
-  <div class="dc s">851</div>
-  <div class="dc">6844</div>
-  <div class="dc">204</div>
-</div>
-
-<div class="grid">
-  <div class="lb">上架时间</div>
-  <div class="dc s">2019.07</div>
-  <div class="dc">2015.01</div>
-  <div class="dc">2025.03</div>
-</div>
-
-<div class="grid">
-  <div class="lb">配送方式</div>
-  <div class="dc s"><span class="badge fba">FBA</span></div>
-  <div class="dc"><span class="badge amz">Amazon</span></div>
-  <div class="dc"><span class="badge fba">FBA</span></div>
 </div>
 </div>
 
-<div class="section">
-<div class="stitle red">AI竞品分析总结</div>
-<div class="grid" style="grid-template-columns:1fr">
-  <div class="dc" style="text-align:left;padding:15px;line-height:1.8">
-    <p><strong>💰 价格策略：</strong>本品SONGMICS定价£17.36，明显低于竞品Burg-Wächter（£28.26）和lisetar（£29.99），具有明显价格优势。</p>
-    <p><strong>⭐ 评分表现：</strong>三个产品评分相近（4.3-4.5），SONGMICS和Burg-Wächter均达到4.5分，用户满意度相当。</p>
-    <p><strong>📝 评论积累：</strong>Burg-Wächter拥有6844条评论，市场认可度最高；本品851条评论处于中等水平；lisetar仅204条为新品。</p>
-    <p><strong>📦 发货方式：</strong>SONGMICS和lisetar均使用FBA，Burg-Wächter为Amazon自营，FBA产品具有物流优势。</p>
-    <p><strong>🎯 竞争建议：</strong>本品价格优势明显，但评论数量与头部竞品差距较大，建议加强评价管理，提升BSR排名。</p>
-  </div>
-</div>
-</div>
-
-<div class="section">
-<div class="stitle">插件提取信息</div>
-<div class="grid">
-  <div class="lb">关键词指数</div>
-  <div class="dc s">—</div>
-  <div class="dc">—</div>
-  <div class="dc">—</div>
-</div>
-<div class="grid">
-  <div class="lb">搜索排名</div>
-  <div class="dc s">—</div>
-  <div class="dc">—</div>
-  <div class="dc">—</div>
-</div>
-<div class="grid">
-  <div class="lb">月销量估算</div>
-  <div class="dc s">~600</div>
-  <div class="dc">~1500</div>
-  <div class="dc">~300</div>
-</div>
-</div>
-
-<div class="ft">SONGMICS PRODUCT RESEARCH BENCHMARK © 2025</div>
-</div>
-
+<!-- LIGHTBOX -->
+<div id="lb" onclick="closeLb()"><span>✕</span><img id="lb-img" src=""></div>
 <script>
-function zoom(src){var o=document.getElementById('ov'),vi=document.getElementById('ovi');vi.src=src;o.classList.add('s')}
+document.querySelectorAll('.img-wrap').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.getElementById('lb-img').src=el.src.replace(/^https:\/\/images\.weserv\.nl\/\?url=/,'');
+    document.getElementById('lb').style.display='flex';
+  });
+});
+function closeLb(){document.getElementById('lb').style.display='none'}
 </script>
 </body>
 </html>
